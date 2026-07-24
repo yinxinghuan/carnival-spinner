@@ -25,11 +25,14 @@
         <p class="cs__loading" role="status">LOADING THE MIDNIGHT FAIR</p>
       </section>
       <header class="cs__hud">
-        <p>CARNIVAL SPINNER</p>
-        <span>MIDNIGHT DRAW</span>
+        <span class="cs__hud-kicker">04·08 / MIDNIGHT DRAW</span>
+        <h1><span>CARNIVAL</span><span>SPINNER</span></h1>
+        <i aria-hidden="true"></i>
       </header>
       <div class="cs__tickets" aria-label="Three-spin finale progress">
-        <i><span>·</span></i><i><span>·</span></i><i><span>·</span></i>
+        <i data-round="I"><span>·</span></i>
+        <i data-round="II"><span>·</span></i>
+        <i data-round="III"><span>·</span></i>
       </div>
       <button class="cs__champion" type="button" hidden aria-label="Open leaderboard">
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -40,10 +43,14 @@
         <strong class="cs__champion-score"></strong>
       </button>
       <section class="cs__final-score" aria-live="polite" hidden>
-        <span class="cs__final-kicker">THREE SPINS</span>
-        <p class="cs__final-equation">— + — + —</p>
-        <strong class="cs__final-total">0</strong>
-        <span class="cs__final-label">POINTS</span>
+        <div class="cs__final-copy">
+          <span class="cs__final-kicker">THREE SPINS</span>
+          <p class="cs__final-equation">— + — + —</p>
+        </div>
+        <div class="cs__final-result">
+          <strong class="cs__final-total">0</strong>
+          <span class="cs__final-label">POINTS</span>
+        </div>
       </section>
       <section class="cs__leaderboard" hidden aria-label="Leaderboard">
         <div class="cs__leaderboard-card" role="dialog" aria-modal="true">
@@ -57,6 +64,9 @@
       </section>
       <div class="cs__ghost" aria-hidden="true">
         <span class="material-symbols-rounded">touch_app</span>
+      </div>
+      <div class="cs__lever-beacon" aria-hidden="true">
+        <i></i>
       </div>
       <div class="cs__flash" aria-hidden="true"></div>
       <div class="cs__confetti" aria-hidden="true"></div>

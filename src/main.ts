@@ -46,6 +46,7 @@ const leaderboardTitle = document.querySelector<HTMLElement>(".cs__leaderboard h
 const leaderboardList = document.querySelector<HTMLElement>(".cs__leaderboard-list");
 const leaderboardClose = document.querySelector<HTMLButtonElement>(".cs__leaderboard-close");
 const ghost = document.querySelector<HTMLElement>(".cs__ghost");
+const leverBeacon = document.querySelector<HTMLElement>(".cs__lever-beacon");
 const confetti = document.querySelector<HTMLElement>(".cs__confetti");
 const error = document.querySelector<HTMLElement>(".cs__error");
 const retry = document.querySelector<HTMLButtonElement>(".cs__retry");
@@ -69,6 +70,7 @@ if (
   !leaderboardList ||
   !leaderboardClose ||
   !ghost ||
+  !leverBeacon ||
   !confetti ||
   !error ||
   !retry
@@ -104,6 +106,7 @@ let leaderboardRows: LeaderboardRow[] = [];
 let leaderboardLoaded = false;
 let ghostTimer = 0;
 let ghostRaf = 0;
+let beaconTimer = 0;
 let finaleTimer = 0;
 
 const ensureLottie = (): Promise<void> => {
@@ -319,8 +322,10 @@ const submitFinalScore = async (score: number): Promise<void> => {
 const cancelGhost = (): void => {
   userActed = true;
   window.clearTimeout(ghostTimer);
+  window.clearTimeout(beaconTimer);
   cancelAnimationFrame(ghostRaf);
   ghost.classList.remove("is-guiding");
+  leverBeacon.classList.remove("is-visible");
 };
 
 const startExperience = (): void => {
@@ -330,6 +335,16 @@ const startExperience = (): void => {
   experience.start();
   experience.setActive(visible && !document.hidden);
   lottieAnimation?.stop();
+
+  if (!baseline && !userActed) {
+    beaconTimer = window.setTimeout(() => {
+      if (!experience || userActed) return;
+      const point = experience.getLeverPoint();
+      leverBeacon.style.left = `${point.x}px`;
+      leverBeacon.style.top = `${point.y}px`;
+      leverBeacon.classList.add("is-visible");
+    }, reducedMotion ? 0 : 980);
+  }
 
   if (!baseline && !userActed && !reducedMotion) {
     ghostTimer = window.setTimeout(() => {
@@ -362,7 +377,7 @@ const createConfetti = (): void => {
   const origin = experience.getResultPoint();
   const colors = ["#e7c98a", "#a44938", "#4d8b87"];
 
-  for (let index = 0; index < 28; index += 1) {
+  for (let index = 0; index < 18; index += 1) {
     const piece = document.createElement("i");
     const angle = -Math.PI * 0.9 + Math.random() * Math.PI * 0.8;
     const distance = 64 + Math.random() * 150;
@@ -372,7 +387,7 @@ const createConfetti = (): void => {
     piece.style.setProperty("--cs-y", `${Math.sin(angle) * distance + 70}px`);
     piece.style.setProperty("--cs-r", `${-180 + Math.random() * 360}deg`);
     piece.style.setProperty("--cs-delay", `${Math.random() * 90}ms`);
-    piece.style.setProperty("--cs-life", `${900 + Math.random() * 450}ms`);
+    piece.style.setProperty("--cs-life", `${900 + Math.random() * 350}ms`);
     piece.style.background = colors[index % colors.length];
     confetti.append(piece);
   }
@@ -401,7 +416,7 @@ const runFinale = (values: number[]): void => {
     roundSnapshotTaken = false;
     setTickets(roundValues);
     experience?.setInputEnabled(true);
-  }, 2600);
+  }, 3200);
 };
 
 const buildExperience = async (): Promise<void> => {

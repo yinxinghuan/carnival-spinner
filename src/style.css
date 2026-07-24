@@ -156,81 +156,147 @@ button {
 
 .cs__hud {
   position: absolute;
-  z-index: 6;
-  top: calc(env(safe-area-inset-top) + 82px);
+  z-index: 13;
+  top: calc(env(safe-area-inset-top) + 18px);
   left: 16px;
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
+  width: min(58vw, 218px);
   pointer-events: none;
   opacity: 0;
-  transition: opacity 500ms ease 900ms;
+  filter: drop-shadow(0 3px 9px rgb(0 0 0 / 0.72));
+  transition:
+    opacity 500ms ease 900ms,
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1) 900ms;
+  transform: translateY(-5px);
+}
+
+body:has(#alteru-guest-banner) .cs__hud {
+  top: calc(env(safe-area-inset-top) + 82px);
 }
 
 .cs.is-started .cs__hud {
-  opacity: 0.66;
+  opacity: 0.92;
+  transform: none;
 }
 
-.cs__hud p,
+.cs__hud h1,
 .cs__hud span {
   margin: 0;
-  text-shadow: 0 1px 8px rgb(0 0 0 / 0.8);
 }
 
-.cs__hud p {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-}
-
-.cs__hud span {
-  color: #aa9476;
+.cs__hud-kicker {
+  display: block;
+  margin-bottom: 3px !important;
+  color: #d3a552;
   font-size: 8px;
-  letter-spacing: 0.12em;
+  font-weight: 600;
+  letter-spacing: 0.19em;
+}
+
+.cs__hud h1 {
+  display: flex;
+  flex-direction: column;
+  color: #f3e6c5;
+  font-size: clamp(23px, 7.2vw, 31px);
+  font-weight: 600;
+  letter-spacing: 0.035em;
+  line-height: 0.8;
+  text-shadow:
+    0 1px 0 #6b2b1a,
+    0 3px 14px rgb(0 0 0 / 0.9);
+}
+
+.cs__hud h1 span:last-child {
+  margin-left: 22px;
+  color: #c4563c;
+  font-size: 0.72em;
+  letter-spacing: 0.13em;
+  line-height: 1.25;
+}
+
+.cs__hud i {
+  display: block;
+  width: 92px;
+  height: 1px;
+  margin-top: 5px;
+  background: linear-gradient(90deg, #d3a552, rgb(211 165 82 / 0));
 }
 
 .cs__tickets {
   position: absolute;
   z-index: 7;
-  bottom: calc(env(safe-area-inset-bottom) + 20px);
+  bottom: calc(env(safe-area-inset-bottom) + 18px);
   left: 50%;
   display: flex;
-  gap: 8px;
-  padding: 12px 14px;
+  gap: 9px;
+  padding: 14px 17px 4px;
   opacity: 0;
   pointer-events: none;
   transform: translateX(-50%);
   transition: opacity 500ms ease 1.2s;
 }
 
+.cs__tickets::before {
+  position: absolute;
+  right: 8px;
+  bottom: 18px;
+  left: 8px;
+  height: 1px;
+  content: "";
+  background: rgb(211 165 82 / 0.32);
+}
+
 .cs.is-started:not(.is-baseline) .cs__tickets {
-  opacity: 0.58;
+  opacity: 0.82;
+}
+
+.cs.is-finale .cs__tickets {
+  opacity: 0 !important;
+  visibility: hidden;
+  transition: none;
 }
 
 .cs__tickets i {
+  position: relative;
   display: grid;
-  width: 22px;
-  height: 22px;
+  width: 29px;
+  height: 29px;
   place-items: center;
-  border: 1px solid rgb(231 201 138 / 0.62);
-  border-radius: 50%;
-  color: rgb(231 201 138 / 0.5);
-  background: rgb(3 2 1 / 0.48);
-  box-shadow: 0 0 0 rgb(246 193 90 / 0);
-  font-size: 10px;
+  border: 1px solid rgb(211 165 82 / 0.68);
+  border-radius: 2px;
+  color: rgb(242 230 198 / 0.46);
+  background: #160a07;
+  box-shadow:
+    inset 0 0 0 2px rgb(246 193 90 / 0.05),
+    0 3px 10px rgb(0 0 0 / 0.44);
+  font-size: 12px;
   font-style: normal;
   font-variant-numeric: tabular-nums;
   transition:
     background 220ms ease,
+    color 220ms ease,
     box-shadow 220ms ease,
     transform 220ms ease;
 }
 
+.cs__tickets i::before {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  color: rgb(211 165 82 / 0.72);
+  content: attr(data-round);
+  font-size: 7px;
+  font-style: normal;
+  letter-spacing: 0.06em;
+  transform: translateX(-50%);
+}
+
 .cs__tickets i.is-punched {
-  color: #3c1d12;
-  background: #f6c15a;
-  box-shadow: 0 0 12px rgb(246 193 90 / 0.68);
-  transform: scale(1.18);
+  color: #fff2c9;
+  background: #6e2819;
+  box-shadow:
+    inset 0 0 0 2px rgb(255 235 178 / 0.1),
+    0 0 13px rgb(246 193 90 / 0.44);
+  transform: translateY(-2px);
 }
 
 .cs__champion {
@@ -244,11 +310,13 @@ button {
   align-items: center;
   gap: 7px;
   padding: 5px 11px 5px 6px;
-  border: 1px solid rgb(231 201 138 / 0.45);
-  border-radius: 2px;
+  border: 1px solid rgb(211 165 82 / 0.56);
+  border-radius: 1px;
   color: #f2e6c6;
-  background: rgb(32 17 10 / 0.82);
-  box-shadow: 0 8px 20px rgb(0 0 0 / 0.28);
+  background: #210d08;
+  box-shadow:
+    inset 0 0 0 2px rgb(246 193 90 / 0.04),
+    0 8px 20px rgb(0 0 0 / 0.38);
   cursor: pointer;
   opacity: 0;
   transition:
@@ -329,25 +397,48 @@ button {
 .cs__final-score {
   position: absolute;
   z-index: 11;
-  top: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 48px);
   left: 50%;
   display: grid;
-  width: min(72vw, 260px);
-  min-height: 160px;
-  padding: 20px 22px 18px;
-  place-items: center;
-  border: 1px solid #6c3d21;
-  color: #3a1d12;
-  text-align: center;
+  width: min(calc(100vw - 34px), 320px);
+  min-height: 112px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 20px;
+  border: 1px solid #c99b48;
+  border-radius: 2px;
+  color: #f2e6c6;
   background:
-    linear-gradient(90deg, transparent 0 7px, rgb(110 62 32 / 0.18) 7px 8px, transparent 8px calc(100% - 8px), rgb(110 62 32 / 0.18) calc(100% - 8px) calc(100% - 7px), transparent calc(100% - 7px)),
-    #dfc58d;
+    linear-gradient(90deg, rgb(255 235 178 / 0.035), transparent 20% 80%, rgb(255 235 178 / 0.035)),
+    #250d08;
   box-shadow:
-    0 18px 52px rgb(0 0 0 / 0.5),
-    inset 0 0 34px rgb(91 47 25 / 0.14);
+    0 18px 52px rgb(0 0 0 / 0.68),
+    0 0 0 4px #120705,
+    0 0 0 5px rgb(201 155 72 / 0.4),
+    inset 0 0 24px rgb(0 0 0 / 0.42);
   opacity: 0;
   pointer-events: none;
-  transform: translate(-50%, -38%) rotate(-1deg) scale(0.86);
+  transform: translate(-50%, 26px) scale(0.94);
+}
+
+.cs__final-score::before,
+.cs__final-score::after {
+  position: absolute;
+  right: 9px;
+  left: 9px;
+  height: 3px;
+  content: "";
+  background: radial-gradient(circle, #f4d58b 0 1px, transparent 1.4px) 0 0 / 14px 3px repeat-x;
+  opacity: 0.72;
+}
+
+.cs__final-score::before {
+  top: 5px;
+}
+
+.cs__final-score::after {
+  bottom: 5px;
 }
 
 .cs__final-score[hidden] {
@@ -360,23 +451,40 @@ button {
 
 .cs__final-kicker,
 .cs__final-label {
-  color: #78452a;
-  font-size: 9px;
+  color: #d3a552;
+  font-size: 8px;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
+}
+
+.cs__final-copy {
+  min-width: 0;
+  text-align: left;
 }
 
 .cs__final-equation {
-  margin: 5px 0 0;
-  font-size: 17px;
+  margin: 7px 0 0;
+  color: #f2e6c6;
+  font-size: clamp(18px, 5.5vw, 23px);
   font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.cs__final-result {
+  display: grid;
+  min-width: 76px;
+  justify-items: center;
+  border-left: 1px solid rgb(211 165 82 / 0.38);
+  padding-left: 18px;
 }
 
 .cs__final-total {
-  margin-top: -2px;
-  font-size: 50px;
-  line-height: 0.95;
+  color: #fff1bd;
+  font-size: 56px;
+  line-height: 0.88;
   font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 16px rgb(246 193 90 / 0.25);
 }
 
 .cs__leaderboard {
@@ -552,16 +660,69 @@ button.cs__leaderboard-row {
   animation: cs-ghost-pull 1.05s cubic-bezier(0.3, 0, 0.25, 1) both;
 }
 
+.cs__lever-beacon {
+  position: absolute;
+  z-index: 10;
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgb(255 226 153 / 0.72);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.82);
+  transition:
+    opacity 260ms ease,
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs__lever-beacon::before,
+.cs__lever-beacon::after {
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgb(211 165 82 / 0.42);
+  border-radius: 50%;
+  content: "";
+}
+
+.cs__lever-beacon::after {
+  inset: -7px;
+  border-style: dashed;
+  opacity: 0.38;
+  animation: cs-beacon-turn 8s linear infinite;
+}
+
+.cs__lever-beacon i::before,
+.cs__lever-beacon i::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  content: "";
+  background: #f6d47f;
+  transform: translate(-50%, -50%);
+}
+
+.cs__lever-beacon i::before {
+  width: 10px;
+  height: 1px;
+}
+
+.cs__lever-beacon i::after {
+  width: 1px;
+  height: 10px;
+}
+
+.cs__lever-beacon.is-visible {
+  opacity: 0.82;
+  transform: translate(-50%, -50%) scale(1);
+}
+
 .cs__flash {
   position: absolute;
   inset: 0;
-  z-index: 8;
+  z-index: 5;
   opacity: 0;
   pointer-events: none;
-  background:
-    radial-gradient(circle at 56% 42%, rgb(255 240 178 / 0.34), transparent 24%),
-    linear-gradient(rgb(246 193 90 / 0.08), rgb(164 73 56 / 0.08));
-  mix-blend-mode: screen;
+  background: radial-gradient(circle at 55% 43%, rgb(246 193 90 / 0.19), transparent 17% 36%);
 }
 
 .cs.is-finale .cs__flash {
@@ -672,26 +833,32 @@ button.cs__leaderboard-row {
     opacity: 0;
   }
   16% {
-    opacity: 1;
+    opacity: 0.72;
   }
   66% {
-    opacity: 0.34;
+    opacity: 0.2;
   }
 }
 
 @keyframes cs-score-ticket {
   0% {
     opacity: 0;
-    transform: translate(-50%, -30%) rotate(-3deg) scale(0.82);
+    transform: translate(-50%, 26px) scale(0.94);
   }
   10%,
-  78% {
+  82% {
     opacity: 1;
-    transform: translate(-50%, -50%) rotate(-1deg) scale(1);
+    transform: translate(-50%, 0) scale(1);
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, -58%) rotate(1deg) scale(0.96);
+    transform: translate(-50%, -12px) scale(0.98);
+  }
+}
+
+@keyframes cs-beacon-turn {
+  to {
+    transform: rotate(360deg);
   }
 }
 
@@ -711,16 +878,20 @@ button.cs__leaderboard-row {
 
 @media (max-width: 340px), (max-height: 600px) {
   .cs__hud {
-    top: calc(env(safe-area-inset-top) + 76px);
+    top: calc(env(safe-area-inset-top) + 14px);
     left: 12px;
   }
 
-  .cs__hud span {
-    display: none;
+  body:has(#alteru-guest-banner) .cs__hud {
+    top: calc(env(safe-area-inset-top) + 76px);
+  }
+
+  .cs__hud h1 {
+    font-size: 21px;
   }
 
   .cs__tickets {
-    bottom: calc(env(safe-area-inset-bottom) + 10px);
+    bottom: calc(env(safe-area-inset-bottom) + 8px);
   }
 
   .cs__champion {
@@ -730,6 +901,22 @@ button.cs__leaderboard-row {
 
   .cs__champion-name {
     display: none;
+  }
+
+  .cs__final-score {
+    bottom: calc(env(safe-area-inset-bottom) + 44px);
+    min-height: 96px;
+    gap: 12px;
+    padding: 14px 17px;
+  }
+
+  .cs__final-result {
+    min-width: 68px;
+    padding-left: 13px;
+  }
+
+  .cs__final-total {
+    font-size: 48px;
   }
 }
 
@@ -743,6 +930,7 @@ button.cs__leaderboard-row {
   }
 
   .cs__ghost.is-guiding,
+  .cs__lever-beacon::after,
   .cs.is-finale .cs__flash,
   .cs__confetti i,
   .cs.is-finale .cs__final-score {
@@ -751,6 +939,6 @@ button.cs__leaderboard-row {
 
   .cs.is-finale .cs__final-score {
     opacity: 1;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, 0);
   }
 }
