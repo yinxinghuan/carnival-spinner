@@ -6,7 +6,7 @@ import { CarnivalAudio } from "./audio";
 
 interface ExperienceCallbacks {
   onSpinStart: () => void;
-  onSpinEnd: (answer: number) => void;
+  onSpinEnd: (answer: number, countsTowardRound: boolean) => void;
   onUserIntent: () => void;
 }
 
@@ -85,6 +85,7 @@ export class CarnivalExperience {
   private pullY = 0;
   private pullDistance = 0;
   private demoMode = false;
+  private inputEnabled = true;
 
   constructor(
     canvas: HTMLCanvasElement,
@@ -212,6 +213,11 @@ export class CarnivalExperience {
     this.audio.enable();
   }
 
+  setInputEnabled(enabled: boolean): void {
+    this.inputEnabled = enabled;
+    if (!enabled && this.pulling) this.cancelPull();
+  }
+
   getLeverPoint(): Point {
     return this.projectObject(this.lever ?? this.hitArea);
   }
@@ -221,7 +227,7 @@ export class CarnivalExperience {
   }
 
   demoPull(progress: number): void {
-    if (!this.lever || this.spinning || this.pulling) return;
+    if (!this.inputEnabled || !this.lever || this.spinning || this.pulling) return;
     this.demoMode = true;
     const eased = easeInOutCubic(Math.min(1, progress), 0, 1, 1);
     this.lever.rotation.x = 1 + eased;
@@ -237,7 +243,7 @@ export class CarnivalExperience {
   }
 
   triggerKeyboardPull(): void {
-    if (this.spinning || !this.lever) return;
+    if (!this.inputEnabled || this.spinning || !this.lever) return;
     this.callbacks.onUserIntent();
     this.audio.lever();
     this.lever.rotation.x = 2;
@@ -290,7 +296,7 @@ export class CarnivalExperience {
       const target = new THREE.Vector3(
         !this.baseline && portrait ? -0.2 : 0.11611507465368477,
         0,
-        !this.baseline && portrait ? 6.7 : 5.8682635668005005,
+        !this.baseline && portrait ? 5.9 : 5.8682635668005005,
       );
       this.camera.position.set(
         easeOutCubic(
@@ -352,7 +358,7 @@ export class CarnivalExperience {
       this.showNumber(answer);
       this.openResult();
       if (this.spinAudible) this.audio.result();
-      this.callbacks.onSpinEnd(answer);
+      this.callbacks.onSpinEnd(answer, this.spinAudible);
     }
   }
 
@@ -440,7 +446,7 @@ export class CarnivalExperience {
 
   private readonly onPointerDown = (event: PointerEvent): void => {
     this.callbacks.onUserIntent();
-    if (!this.hitArea || this.spinning || this.demoMode) return;
+    if (!this.inputEnabled || !this.hitArea || this.spinning || this.demoMode) return;
 
     this.setPointer(event);
     this.raycaster.setFromCamera(this.pointer, this.camera);
@@ -489,6 +495,18 @@ export class CarnivalExperience {
     }
     this.pullDistance = 0;
   };
+
+  private cancelPull(): void {
+    if (this.pullPointerId !== null && this.canvas.hasPointerCapture(this.pullPointerId)) {
+      this.canvas.releasePointerCapture(this.pullPointerId);
+    }
+    this.pulling = false;
+    this.pullPointerId = null;
+    this.controls.enableRotate = true;
+    this.controls.enablePan = true;
+    if (this.lever) this.lever.rotation.x = 1;
+    this.pullDistance = 0;
+  }
 
   private readonly resize = (): void => {
     const width = Math.max(1, window.innerWidth);

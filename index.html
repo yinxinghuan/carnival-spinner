@@ -29,15 +29,39 @@
         <span>MIDNIGHT DRAW</span>
       </header>
       <div class="cs__tickets" aria-label="Three-spin finale progress">
-        <i></i><i></i><i></i>
+        <i><span>·</span></i><i><span>·</span></i><i><span>·</span></i>
       </div>
+      <button class="cs__champion" type="button" hidden aria-label="Open leaderboard">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 18 2 7l6 5 4-8 4 8 6-5-1 11Z" />
+        </svg>
+        <span class="cs__champion-avatar" aria-hidden="true">?</span>
+        <span class="cs__champion-name">LEADERS</span>
+        <strong class="cs__champion-score"></strong>
+      </button>
+      <section class="cs__final-score" aria-live="polite" hidden>
+        <span class="cs__final-kicker">THREE SPINS</span>
+        <p class="cs__final-equation">— + — + —</p>
+        <strong class="cs__final-total">0</strong>
+        <span class="cs__final-label">POINTS</span>
+      </section>
+      <section class="cs__leaderboard" hidden aria-label="Leaderboard">
+        <div class="cs__leaderboard-card" role="dialog" aria-modal="true">
+          <header>
+            <span>MIDNIGHT FAIR</span>
+            <h2>LEADERBOARD</h2>
+          </header>
+          <div class="cs__leaderboard-list"></div>
+          <button class="cs__leaderboard-close" type="button">CLOSE</button>
+        </div>
+      </section>
       <div class="cs__ghost" aria-hidden="true">
         <span class="material-symbols-rounded">touch_app</span>
       </div>
       <div class="cs__flash" aria-hidden="true"></div>
       <div class="cs__confetti" aria-hidden="true"></div>
       <section class="cs__error" hidden>
-        <p>今晚的游园会暂时没有亮灯。<br /><span>The carnival could not wake up.</span></p>
+        <p>场景加载失败，请重试。<br /><span>Scene failed to load. Please retry.</span></p>
         <button class="cs__retry" type="button" aria-label="Retry loading">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7" />
@@ -45,6 +69,7 @@
         </button>
       </section>
     </main>
+    <script src="./aigram-bridge.js"></script>
     <script type="module" src="./src/main.ts"></script>
   </body>
 </html>

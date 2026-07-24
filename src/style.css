@@ -120,7 +120,10 @@ button {
 }
 
 .cs__enter:focus-visible,
-.cs__retry:focus-visible {
+.cs__retry:focus-visible,
+.cs__champion:focus-visible,
+.cs__leaderboard-close:focus-visible,
+.cs__leaderboard-row:focus-visible {
   outline: 2px solid #fff0b2;
   outline-offset: 3px;
 }
@@ -192,7 +195,7 @@ button {
   bottom: calc(env(safe-area-inset-bottom) + 20px);
   left: 50%;
   display: flex;
-  gap: 10px;
+  gap: 8px;
   padding: 12px 14px;
   opacity: 0;
   pointer-events: none;
@@ -205,12 +208,18 @@ button {
 }
 
 .cs__tickets i {
-  width: 6px;
-  height: 6px;
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
   border: 1px solid rgb(231 201 138 / 0.62);
   border-radius: 50%;
-  background: transparent;
+  color: rgb(231 201 138 / 0.5);
+  background: rgb(3 2 1 / 0.48);
   box-shadow: 0 0 0 rgb(246 193 90 / 0);
+  font-size: 10px;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
   transition:
     background 220ms ease,
     box-shadow 220ms ease,
@@ -218,9 +227,292 @@ button {
 }
 
 .cs__tickets i.is-punched {
+  color: #3c1d12;
   background: #f6c15a;
   box-shadow: 0 0 12px rgb(246 193 90 / 0.68);
   transform: scale(1.18);
+}
+
+.cs__champion {
+  position: absolute;
+  z-index: 9;
+  top: calc(env(safe-area-inset-top) + 78px);
+  right: 14px;
+  display: flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px 5px 6px;
+  border: 1px solid rgb(231 201 138 / 0.45);
+  border-radius: 2px;
+  color: #f2e6c6;
+  background: rgb(32 17 10 / 0.82);
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.28);
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 400ms ease 1s,
+    transform 140ms ease,
+    background 140ms ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.cs__champion[hidden] {
+  display: none;
+}
+
+.cs.is-started .cs__champion {
+  opacity: 0.84;
+}
+
+.cs__champion:active {
+  background: rgb(67 36 20 / 0.92);
+  transform: translateY(1px);
+}
+
+.cs__champion svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  fill: #f6c15a;
+  stroke: #6b321b;
+  stroke-linejoin: round;
+  stroke-width: 0.8;
+}
+
+.cs__champion-avatar,
+.cs__leaderboard-avatar {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgb(255 240 178 / 0.64);
+  border-radius: 50%;
+  color: #3c1d12;
+  background: #e7c98a;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.cs__champion-avatar {
+  width: 25px;
+  height: 25px;
+}
+
+.cs__champion-avatar img,
+.cs__leaderboard-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cs__champion-name {
+  max-width: 70px;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cs__champion-score {
+  color: #f6c15a;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs__final-score {
+  position: absolute;
+  z-index: 11;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: min(72vw, 260px);
+  min-height: 160px;
+  padding: 20px 22px 18px;
+  place-items: center;
+  border: 1px solid #6c3d21;
+  color: #3a1d12;
+  text-align: center;
+  background:
+    linear-gradient(90deg, transparent 0 7px, rgb(110 62 32 / 0.18) 7px 8px, transparent 8px calc(100% - 8px), rgb(110 62 32 / 0.18) calc(100% - 8px) calc(100% - 7px), transparent calc(100% - 7px)),
+    #dfc58d;
+  box-shadow:
+    0 18px 52px rgb(0 0 0 / 0.5),
+    inset 0 0 34px rgb(91 47 25 / 0.14);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -38%) rotate(-1deg) scale(0.86);
+}
+
+.cs__final-score[hidden] {
+  display: none;
+}
+
+.cs.is-finale .cs__final-score {
+  animation: cs-score-ticket 2.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cs__final-kicker,
+.cs__final-label {
+  color: #78452a;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.cs__final-equation {
+  margin: 5px 0 0;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs__final-total {
+  margin-top: -2px;
+  font-size: 50px;
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs__leaderboard {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  padding: max(22px, env(safe-area-inset-top)) 18px max(22px, env(safe-area-inset-bottom));
+  place-items: center;
+  background: rgb(3 2 1 / 0.78);
+  backdrop-filter: blur(4px);
+}
+
+.cs__leaderboard[hidden] {
+  display: none;
+}
+
+.cs__leaderboard-card {
+  display: flex;
+  width: min(100%, 380px);
+  max-height: min(78vh, 620px);
+  flex-direction: column;
+  padding: 22px 16px 16px;
+  border: 1px solid #7e4b2d;
+  border-radius: 2px;
+  color: #3a1d12;
+  background: #dfc58d;
+  box-shadow: 0 24px 70px rgb(0 0 0 / 0.65);
+}
+
+.cs__leaderboard-card header {
+  text-align: center;
+}
+
+.cs__leaderboard-card header span {
+  color: #78452a;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+}
+
+.cs__leaderboard-card h2 {
+  margin: 4px 0 16px;
+  font-size: 21px;
+  letter-spacing: 0.08em;
+}
+
+.cs__leaderboard-list {
+  display: flex;
+  min-height: 80px;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cs__leaderboard-row {
+  display: flex;
+  min-width: 0;
+  min-height: 48px;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border: 1px solid rgb(91 47 25 / 0.22);
+  border-radius: 1px;
+  color: inherit;
+  background: rgb(255 240 178 / 0.22);
+  cursor: default;
+  font: inherit;
+  text-align: left;
+  touch-action: manipulation;
+}
+
+button.cs__leaderboard-row {
+  cursor: pointer;
+}
+
+.cs__leaderboard-row.is-me {
+  border-color: rgb(107 50 27 / 0.55);
+  background: rgb(246 193 90 / 0.28);
+}
+
+.cs__leaderboard-rank {
+  width: 29px;
+  flex: 0 0 auto;
+  color: #78452a;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.cs__leaderboard-avatar {
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+}
+
+.cs__leaderboard-name {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cs__leaderboard-points {
+  flex: 0 0 auto;
+  color: #6b321b;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs__leaderboard-empty {
+  margin: auto;
+  padding: 24px;
+  color: #78452a;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.cs__leaderboard-close {
+  min-height: 46px;
+  margin-top: 14px;
+  border: 1px solid #6b321b;
+  border-radius: 1px;
+  color: #f2e6c6;
+  background: #5c2a18;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  touch-action: manipulation;
 }
 
 .cs__ghost {
@@ -346,6 +638,9 @@ button {
 
 .cs.is-baseline .cs__hud,
 .cs.is-baseline .cs__tickets,
+.cs.is-baseline .cs__champion,
+.cs.is-baseline .cs__final-score,
+.cs.is-baseline .cs__leaderboard,
 .cs.is-baseline .cs__ghost,
 .cs.is-baseline .cs__flash,
 .cs.is-baseline .cs__confetti {
@@ -384,6 +679,22 @@ button {
   }
 }
 
+@keyframes cs-score-ticket {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -30%) rotate(-3deg) scale(0.82);
+  }
+  10%,
+  78% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-1deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -58%) rotate(1deg) scale(0.96);
+  }
+}
+
 @keyframes cs-ticket-fall {
   0% {
     opacity: 0;
@@ -411,19 +722,35 @@ button {
   .cs__tickets {
     bottom: calc(env(safe-area-inset-bottom) + 10px);
   }
+
+  .cs__champion {
+    top: calc(env(safe-area-inset-top) + 72px);
+    right: 10px;
+  }
+
+  .cs__champion-name {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .cs__entry,
   .cs__hud,
   .cs__tickets,
-  .cs__tickets i {
+  .cs__tickets i,
+  .cs__champion {
     transition-duration: 0.01ms;
   }
 
   .cs__ghost.is-guiding,
   .cs.is-finale .cs__flash,
-  .cs__confetti i {
+  .cs__confetti i,
+  .cs.is-finale .cs__final-score {
     animation: none;
+  }
+
+  .cs.is-finale .cs__final-score {
+    opacity: 1;
+    transform: translate(-50%, -50%);
   }
 }
