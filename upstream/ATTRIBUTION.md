@@ -9,4 +9,5 @@
 
 The author states that he modeled the scene in Blender, produced the compositions/textures, created the supporting assets, and implemented the JavaScript/Three.js experience. The local baseline preserves the authored GLB, baked texture split, static wheel shadow, camera constraints, lever raycast, inertial wheel and result-panel animation.
 
-The public deployment notice will be added in the batch-wide license pass after the remaining games are complete.
+The distributable MIT notice is shipped as
+`public/THIRD_PARTY_NOTICES.txt`.
