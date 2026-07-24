@@ -1,0 +1,20 @@
+{
+  "name": "carnival-spinner",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lottie-web": "5.13.0",
+    "three": "0.174.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.174.0",
+    "typescript": "5.7.3",
+    "vite": "6.1.0"
+  }
+}

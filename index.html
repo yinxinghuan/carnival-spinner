@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#030201" />
+    <meta name="description" content="Pull the lever and wake the midnight carnival." />
+    <title>Carnival Spinner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Aleo:wght@400;600&family=Material+Symbols+Rounded:FILL@1"
+      rel="stylesheet"
+    />
+    <script src="https://images.aiwaves.tech/alteru/guest-shell.js" defer></script>
+  </head>
+  <body>
+    <main id="app" class="cs">
+      <canvas class="cs__canvas" aria-label="Carnival Spinner 3D scene"></canvas>
+      <section class="cs__entry" aria-label="Carnival Spinner loading">
+        <div class="cs__intro-art" aria-hidden="true"></div>
+        <button class="cs__enter" type="button">enter</button>
+        <p class="cs__loading" role="status">LOADING THE MIDNIGHT FAIR</p>
+      </section>
+      <header class="cs__hud">
+        <p>CARNIVAL SPINNER</p>
+        <span>MIDNIGHT DRAW</span>
+      </header>
+      <div class="cs__tickets" aria-label="Three-spin finale progress">
+        <i></i><i></i><i></i>
+      </div>
+      <div class="cs__ghost" aria-hidden="true">
+        <span class="material-symbols-rounded">touch_app</span>
+      </div>
+      <div class="cs__flash" aria-hidden="true"></div>
+      <div class="cs__confetti" aria-hidden="true"></div>
+      <section class="cs__error" hidden>
+        <p>今晚的游园会暂时没有亮灯。<br /><span>The carnival could not wake up.</span></p>
+        <button class="cs__retry" type="button" aria-label="Retry loading">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7" />
+          </svg>
+        </button>
+      </section>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
